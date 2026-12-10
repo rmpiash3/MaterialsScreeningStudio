@@ -1,0 +1,23 @@
+# build environment and outputs (large, rebuilt by build_and_package.bat)
+.build_venv/
+.venv/
+build/
+dist/
+installer_output/
+__pycache__/
+*.pyc
+
+# downloaded ML model weights (prefetch_models.py fetches them)
+models/
+
+# bundled installers / archives
+*.exe
+*.zip
+
+# local settings, logs, results
+settings.json
+*.log
+*.local.*
+
+# extracted source-zip copies
+MaterialsScreeningStudio_v3.0_source/

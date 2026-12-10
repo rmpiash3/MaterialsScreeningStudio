@@ -1,0 +1,66 @@
+Materials Screening Studio - v3.0.0  (changes from v2.5.0)
+======================================================================
+
+SECURITY
+  - Removed the Materials Project API key that was hard-coded in the source code.
+    (The old key was visible to anyone with the .exe - revoke it on the MP dashboard.)
+  - New: API key entered once, encrypted with Windows DPAPI, remembered permanently.
+
+CORRECTNESS FIXES (physics)
+  - Relaxation now really converges to the requested fmax (v2.5 ignored fmax because
+    ASE's optimizer.step() returns nothing - every run used the full step budget).
+    FIRE -> BFGS with irun(), convergence and residual stress reported.
+  - Optional FixSymmetry relaxation keeps the input space group.
+  - Phonons: automatic supercell (>= 10 A instead of a fixed 2x2x2), residual-force
+    subtraction, length-based Gamma-centred q-mesh, the three Gamma acoustic modes are
+    excluded from the stability test (no false "unstable" from numerical noise),
+    harmonic F_vib / S / Cv at the chosen temperature.
+  - E_hull: MP2020 corrections are now applied to the ML energy (v2.5 compared raw ML
+    energies with corrected MP energies - wrong for oxides, fluorides, +U metals).
+    Signed E_hull (negative = below hull), formation energy, known MP polymorphs,
+    warning for models whose energies are not on the MP scale.
+  - Mechanical: full 6x6 elastic tensor (relaxed ions for <= 64 atoms), Born criteria
+    = positive-definite C_ij (v2.5 check could never fail), Voigt-Reuss-Hill B/G/E/nu,
+    Pugh ratio, universal anisotropy.
+  - ML-MD: supercell >= 8 A, 0.5 fs time step with H, centre-of-mass drift removed,
+    bond-collapse ratio relative to covalent radii (v2.5 flagged H2 units at 0.74 A),
+    energy-drift test, separate hydrogen-mobility diagnosis.
+  - Auto-Stabilize: mass-weighted eigenvectors, exactly commensurate supercells for the
+    soft q-point, both displacement directions, symmetry-free relax, MD anneal & quench.
+    Candidates are ranked - a worse structure can no longer replace the input (v2.5
+    always accepted the first round). Uses the same model as the screening run.
+  - CIF reader: pymatgen + ASE + safe repair of broken space-group tags only
+    (v2.5 regex could overwrite data lines that contained just "0"); disorder and
+    overlapping-atom detection; POSCAR / extxyz support.
+
+STABILITY / ENGINEERING
+  - Worker thread never touches Tkinter (thread-safe queue) - no random crashes.
+  - Exports render at screen DPI and only rasterise at the chosen DPI; warning before
+    huge images (v2.5 could need ~800 MB RAM for one flowchart).
+  - No matplotlib pyplot figures leaked per run.
+  - Windowed .exe: stdout/stderr redirected (tqdm/torch no longer crash), full logging
+    to %APPDATA%\MaterialsScreeningStudio\logs.
+  - Model cache: the ML model is loaded once per session.
+
+NEW ML MODELS
+  - MACE-MPA-0 (default), MACE-MP-0b3, MACE-OMAT-0, MACE-MP-0, CHGNet 0.3.0
+  - Automatic fallback to MACE-MP-0 if an older mace-torch lacks a model.
+  - Default model pre-downloaded into the installer (works offline).
+
+NEW INTERFACE
+  - Modern dark UI, splash screen, app icon, high-DPI aware.
+  - Dashboard with verdict banner and four stability tiles
+    (Dynamic / Thermal / Mechanical / Thermodynamic) + colour-coded report.
+  - Tabs: Dashboard, 3D Structure, Plots (zoom/pan toolbar), CASTEP Advisor, Activity Log.
+  - Real percentage progress bar, elapsed timer, Stop works within one step.
+  - 3D viewer: periodic half-bonds, adaptive quality for large cells, supercell repeat,
+    input/relaxed toggle, a/b/c camera views.
+  - Exports: symmetrized CIF / POSCAR / extxyz, CASTEP .cell + .param, JSON / Markdown /
+    TXT report, journal-ready "Methods" paragraph with references, plots, crystal image,
+    workflow flowchart (PNG/JPG/TIFF/PDF/SVG/EPS, 150-1800 DPI).
+  - Settings remembered: model, options, export formats, last folder, window size.
+
+BUILD
+  - Build script finds a real Python (ignores the Microsoft Store alias), can install
+    the bundled Python 3.12, pins compatible dependency ranges, prefetches models,
+    finds per-user Inno Setup, installer with fixed AppId (clean upgrades) and icon.
