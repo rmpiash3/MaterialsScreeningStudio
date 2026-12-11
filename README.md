@@ -16,7 +16,7 @@
   <img alt="license" src="https://img.shields.io/badge/license-MIT-16a34a">
 </p>
 
-![Dashboard](docs/dashboard.png)
+![Dashboard](docs/dashboard-stable-H8MgScTi2.png)
 
 ## Why
 
