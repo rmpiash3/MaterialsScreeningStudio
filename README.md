@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="assets/app.png" width="96" alt="Materials Screening Studio icon">
 </p>
 
@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>ML-accelerated DFT pre-screening &amp; auto-stabilization of crystal structures</b><br>
-  MACE / CHGNet universal potentials · phonopy · ASE · pymatgen · Materials Project
+  MACE / CHGNet universal potentials Â· phonopy Â· ASE Â· pymatgen Â· Materials Project
 </p>
 
 <p align="center">
@@ -32,10 +32,10 @@ Open a crystal structure (CIF / POSCAR / extended XYZ). The program then:
 
 | Step | Method | Result |
 |---|---|---|
-| 1. Relaxation | FIRE → BFGS, cell + ions, optional symmetry lock | relaxed structure, energy, space group |
-| 2. Dynamic stability | phonopy finite displacements, ≥10 Å supercell | phonon DOS, minimum frequency, soft modes |
-| 3. Thermal stability | Langevin ML molecular dynamics, ≥8 Å cell | stability score, drift, bond ratio, H mobility |
-| 4. Mechanical stability | full 6×6 elastic tensor | Born criteria, B, G, E, ν, Pugh ratio |
+| 1. Relaxation | FIRE â†’ BFGS, cell + ions, optional symmetry lock | relaxed structure, energy, space group |
+| 2. Dynamic stability | phonopy finite displacements, â‰¥10 Ã… supercell | phonon DOS, minimum frequency, soft modes |
+| 3. Thermal stability | Langevin ML molecular dynamics, â‰¥8 Ã… cell | stability score, drift, bond ratio, H mobility |
+| 4. Mechanical stability | full 6Ã—6 elastic tensor | Born criteria, B, G, E, Î½, Pugh ratio |
 | 5. Thermodynamic stability | Materials Project phase diagram, MP2020 corrections | E_hull, decomposition products |
 | 6. DFT hand-off | CASTEP advisor | ready-to-run `.cell` / `.param` files, methods paragraph |
 
@@ -103,7 +103,7 @@ built-in CASTEP advisor prepares those inputs.
 
 ## Author
 
-**Riad Mahamud Piash** · [Portfolio](https://rmpiash3.github.io) · [GitHub](https://github.com/rmpiash3)
+**Riad Mahamud Piash** Â· [Portfolio](https://rmpiash3.github.io) Â· [GitHub](https://github.com/rmpiash3)
 
 ## License
 
